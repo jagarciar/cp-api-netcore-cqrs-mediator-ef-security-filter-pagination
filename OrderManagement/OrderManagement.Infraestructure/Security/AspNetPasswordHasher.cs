@@ -1,9 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using OrderManagement.Application.Interfaces;
-using OrderManagement.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace OrderManagement.Infraestructure.Security
 {
@@ -25,7 +21,7 @@ namespace OrderManagement.Infraestructure.Security
         public bool VerifyPassword(string password, string passwordHash)
         {
             var result = _passwordHasher.VerifyHashedPassword(_userContext, passwordHash, password);
-            return result == PasswordVerificationResult.Success;
+            return result != PasswordVerificationResult.Failed;
         }
     }
 }
