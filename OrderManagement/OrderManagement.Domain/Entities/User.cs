@@ -14,15 +14,15 @@ namespace OrderManagement.Domain.Entities
 
         public User(string username, string email, string passwordHash, string role)
         {
-            if(string.IsNullOrEmpty(username)) throw new ExceptionDomain("Username cannot be null or empty.");
-            if(string.IsNullOrEmpty(email)) throw new ExceptionDomain("Email cannot be null or empty.");
-            if(string.IsNullOrEmpty(passwordHash)) throw new ExceptionDomain("PasswordHash cannot be null or empty.");
-            if(string.IsNullOrEmpty(role)) throw new ExceptionDomain("Role cannot be null or empty.");
+            if(string.IsNullOrWhiteSpace(username)) throw new ExceptionDomain("Username cannot be null or empty.");
+            if(string.IsNullOrWhiteSpace(email)) throw new ExceptionDomain("Email cannot be null or empty.");
+            if(string.IsNullOrWhiteSpace(passwordHash)) throw new ExceptionDomain("PasswordHash cannot be null or empty.");
+            if(string.IsNullOrWhiteSpace(role)) throw new ExceptionDomain("Role cannot be null or empty.");
 
-            Username = username;
-            Email = email;
-            PasswordHash = passwordHash;
-            Role = role;
+            Username = username.Trim().ToUpper();
+            Email = email.Trim().ToUpper();
+            PasswordHash = passwordHash.Trim();
+            Role = role.Trim();
         }
     }
 }
