@@ -9,7 +9,8 @@ namespace OrderManagement.Infraestructure.Security
 {
     public class AspNetPasswordHasher : IPasswordHasher
     {
-        private readonly PasswordHasher<object _passwordHasher;
+        private readonly PasswordHasher<object> _passwordHasher;
+        private readonly object _userContext = new();
 
         public AspNetPasswordHasher()
         {
@@ -18,12 +19,12 @@ namespace OrderManagement.Infraestructure.Security
 
         public string HashPassword(string password)
         {
-            return _passwordHasher.HashPassword(new object(), password);
+            return _passwordHasher.HashPassword(_userContext, password);
         }
 
         public bool VerifyPassword(string password, string passwordHash)
         {
-            var result = _passwordHasher.VerifyHashedPassword(new object(), passwordHash, password);
+            var result = _passwordHasher.VerifyHashedPassword(_userContext, passwordHash, password);
             return result == PasswordVerificationResult.Success;
         }
     }
