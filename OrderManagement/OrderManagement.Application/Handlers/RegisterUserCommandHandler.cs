@@ -30,10 +30,10 @@ namespace OrderManagement.Application.Handlers
             existingUser = await _userRepository.GetByEmailAsync(request.Email, cancellationToken);
             if (existingUser != null)
             {
-                throw new ExceptionApplication($"User with email {request.Username} already exists.");
+                throw new ExceptionApplication($"User with email {request.Email} already exists.");
             }
             var passwordHash = _passwordHasher.HashPassword(request.Password);
-            var user = new User(request.Username, request.Email, passwordHash, "Admin");
+            var user = new User(request.Username, request.Email, passwordHash, "User");
             await _userRepository.AddAsync(user, cancellationToken);
             return true;
         }
