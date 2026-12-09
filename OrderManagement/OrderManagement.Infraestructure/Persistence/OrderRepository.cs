@@ -1,0 +1,47 @@
+﻿using OrderManagement.Application.Interfaces;
+using OrderManagement.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace OrderManagement.Infraestructure.Persistence
+{
+    public class OrderRepository : IOrderRepository
+    {
+        private List<Order> _orders = new List<Order>();
+
+        public async Task<Order> AddAsync(Order order, CancellationToken cancellationToken)
+        {
+            _orders.Add(order);
+            return await Task.FromResult(order);
+        }
+
+        public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken)
+        {
+            _orders.RemoveAll(o => o.Id == id);
+            return await Task.FromResult(true);
+        }
+
+        public async Task<List<Order>> GetAllAsync(CancellationToken cancellationToken)
+        {
+            return await Task.FromResult(_orders);
+        }
+
+        public async Task<Order?> GetByIdAsync(Guid id, CancellationToken cancellationToken)
+        {
+            var order = _orders.FirstOrDefault(o => o.Id == id);
+            return await Task.FromResult(order);
+        }
+
+        public async Task UpdateAsync(Order order, CancellationToken cancellationToken)
+        {
+            var existingOrder = _orders.FirstOrDefault(o => o.Id == order.Id);
+            if (existingOrder != null)
+            {
+                _orders.Remove(existingOrder);
+                _orders.Add(order);
+            }
+            await Task.CompletedTask;
+        }
+    }
+}
