@@ -12,3 +12,8 @@ Content-Type: application/json
 
 GET {{OrderManagement.API_HostAddress}}
 Accept: application/json
+
+### Filtrar por estado
+
+GET {{OrderManagement.API_HostAddress}}/status/Processing
+Accept: application/json

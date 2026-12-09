@@ -23,9 +23,11 @@ namespace OrderManagement.Infraestructure.Persistence
             return await Task.FromResult(true);
         }
 
-        public async Task<List<Order>> GetAllAsync(CancellationToken cancellationToken)
+        public async Task<List<Order>> GetAllAsync(int page, int pageSize, CancellationToken cancellationToken)
         {
-            return await Task.FromResult(_orders);
+            var skip = (page - 1) * pageSize;
+            var orders = _orders.Skip(skip).Take(pageSize).ToList();
+            return await Task.FromResult(orders);
         }
 
         public async Task<Order?> GetByIdAsync(Guid id, CancellationToken cancellationToken)

@@ -17,7 +17,7 @@ namespace OrderManagement.Application.Handlers
         }
         public async Task<List<OrderResponse>> Handle(GetOrdersQuery request, CancellationToken cancellationToken)
         {
-            var orders = await _orderRepository.GetAllAsync(cancellationToken);
+            var orders = await _orderRepository.GetAllAsync(request.page, request.pageSize, cancellationToken);
             return _mapper.Map<List<OrderResponse>>(orders);
         }
     }

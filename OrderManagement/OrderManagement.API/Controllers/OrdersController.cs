@@ -28,9 +28,9 @@ namespace OrderManagement.API.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAllOrders()
+        public async Task<IActionResult> GetAllOrders([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
         {
-            var result = await _mediator.Send(new GetOrdersQuery());
+            var result = await _mediator.Send(new GetOrdersQuery(page, pageSize));
             return Ok(result);
         }
 
