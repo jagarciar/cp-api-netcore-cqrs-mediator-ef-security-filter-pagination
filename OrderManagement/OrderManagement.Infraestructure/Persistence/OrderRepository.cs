@@ -26,7 +26,7 @@ namespace OrderManagement.Infraestructure.Persistence
         public async Task<List<Order>> GetAllAsync(int page, int pageSize, CancellationToken cancellationToken)
         {
             var skip = (page - 1) * pageSize;
-            var orders = _orders.Skip(skip).Take(pageSize).ToList();
+            var orders = _orders.OrderBy(o => o.Description).Skip(skip).Take(pageSize).ToList();
             return await Task.FromResult(orders);
         }
 
