@@ -9,21 +9,21 @@ namespace OrderManagement.Infraestructure.Security
 {
     public class AspNetPasswordHasher : IPasswordHasher
     {
-        private readonly PasswordHasher<User> _passwordHasher;
+        private readonly PasswordHasher<object _passwordHasher;
 
         public AspNetPasswordHasher()
         {
-            _passwordHasher = new PasswordHasher<User>();
+            _passwordHasher = new PasswordHasher<object>();
         }
 
-        public string HashPassword(User user, string password)
+        public string HashPassword(string password)
         {
-            return _passwordHasher.HashPassword(user, password);
+            return _passwordHasher.HashPassword(new object(), password);
         }
 
-        public bool VerifyPassword(User user, string password, string passwordHash)
+        public bool VerifyPassword(string password, string passwordHash)
         {
-            var result = _passwordHasher.VerifyHashedPassword(user, passwordHash, password);
+            var result = _passwordHasher.VerifyHashedPassword(new object(), passwordHash, password);
             return result == PasswordVerificationResult.Success;
         }
     }

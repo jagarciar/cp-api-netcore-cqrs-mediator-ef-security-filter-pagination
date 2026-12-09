@@ -4,7 +4,7 @@ namespace OrderManagement.Application.Interfaces
 {
     public interface IPasswordHasher
     {
-        public string HashPassword(User user, string password);
-        public bool VerifyPassword(User user,string password, string passwordHash);
+        public string HashPassword(string password);
+        public bool VerifyPassword(string password, string passwordHash);
     }
 }
