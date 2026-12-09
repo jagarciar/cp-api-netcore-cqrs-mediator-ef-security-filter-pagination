@@ -1,5 +1,6 @@
 ﻿using OrderManagement.Application.Interfaces;
 using OrderManagement.Domain.Entities;
+using OrderManagement.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -42,6 +43,12 @@ namespace OrderManagement.Infraestructure.Persistence
                 _orders.Add(order);
             }
             await Task.CompletedTask;
+        }
+
+        public async Task<List<Order>> GetOrdersByStatusAsync(OrderStatus status, CancellationToken cancellationToken)
+        {
+            var orders = _orders.Where(o => o.Status == status).ToList();
+            return await Task.FromResult(orders);
         }
     }
 }

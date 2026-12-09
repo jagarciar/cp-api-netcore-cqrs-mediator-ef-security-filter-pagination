@@ -27,6 +27,7 @@ namespace OrderManagement.Application.Handlers
                 throw new ExceptionApplication($"Order with Id {request.Id} not found.");
             }
             order.Update(new OrderDescription(request.Description));
+            await _orderRepository.UpdateAsync(order, cancellationToken);
             return _mapper.Map<OrderResponse>(order);
         }
     }

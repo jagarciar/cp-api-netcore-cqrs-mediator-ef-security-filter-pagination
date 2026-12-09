@@ -1,8 +1,8 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using OrderManagement.Application.Commands;
 using OrderManagement.Application.Queries;
+using OrderManagement.Domain.Enums;
 
 namespace OrderManagement.API.Controllers
 {
@@ -21,7 +21,10 @@ namespace OrderManagement.API.Controllers
         public async Task<IActionResult> CreateOrder([FromBody] CreateOrderCommand command)
         {
             var result = await _mediator.Send(command);
-            return Ok(result);
+            return CreatedAtAction(
+                    nameof(GetOrderById),
+                    new { id = result.Id },
+                    result);
         }
 
         [HttpGet]
@@ -39,6 +42,17 @@ namespace OrderManagement.API.Controllers
             {
                 return NotFound();
             }
+            return Ok(result);
+        }
+
+        [HttpGet("status/{status}")]
+        public async Task<IActionResult> GetOrdersByStatus(OrderStatus status)
+        {
+            if (!Enum.IsDefined(typeof(OrderStatus), status))
+            {
+                return BadRequest("Invalid order status.");
+            }
+            var result = await _mediator.Send(new GetOrdersByStatusQuery(status));
             return Ok(result);
         }
 
