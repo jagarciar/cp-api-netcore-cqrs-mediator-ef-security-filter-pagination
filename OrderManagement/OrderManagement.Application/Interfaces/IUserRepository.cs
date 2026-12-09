@@ -9,6 +9,6 @@ namespace OrderManagement.Application.Interfaces
     {
         Task<User?> GetByUsernameAsync(string username, CancellationToken cancellationToken);
         Task<User?> GetByEmailAsync(string email, CancellationToken cancellationToken); 
-        Task<User> RegisterAsync(User user, CancellationToken cancellationToken);
+        Task<User> AddAsync(User user, CancellationToken cancellationToken);
     }
 }
