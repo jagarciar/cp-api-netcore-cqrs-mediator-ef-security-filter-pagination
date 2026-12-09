@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace OrderManagement.Application.DTOs
+﻿namespace OrderManagement.Application.DTOs
 {
     public class PagedResult<T>
     {
@@ -10,9 +6,14 @@ namespace OrderManagement.Application.DTOs
         public int TotalCount { get; set; }
         public int Page { get; set; }
         public int PageSize { get; set; }
+        public int TotalPages =>
+    PageSize > 0
+        ? (int)Math.Ceiling((double)TotalCount / PageSize)
+        : 0;
+
         public PagedResult(List<T> items, int totalCount, int page, int pageSize)
         {
-            Items = items;
+            Items = items ?? throw new ArgumentNullException(nameof(items));
             TotalCount = totalCount;
             Page = page;
             PageSize = pageSize;
