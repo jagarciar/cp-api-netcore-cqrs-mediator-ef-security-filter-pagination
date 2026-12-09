@@ -20,9 +20,10 @@ namespace OrderManagement.Application.Handlers
             _mapper = mapper;
         }
 
-        public Task<List<OrderResponse>> Handle(GetOrdersByStatusQuery request, CancellationToken cancellationToken)
+        public async Task<List<OrderResponse>> Handle(GetOrdersByStatusQuery request, CancellationToken cancellationToken)
         {
-            
+            var orders = await _orderRepository.GetOrdersByStatusAsync(request.status, cancellationToken);
+            return _mapper.Map<List<OrderResponse>>(orders);
         }
     }
 }
