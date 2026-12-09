@@ -10,7 +10,7 @@ Content-Type: application/json
 
 ### Consultar todas las ordenes
 
-GET {{OrderManagement.API_HostAddress}}
+GET {{OrderManagement.API_HostAddress}}?page=2&pageSize=2
 Accept: application/json
 
 ### Filtrar por estado

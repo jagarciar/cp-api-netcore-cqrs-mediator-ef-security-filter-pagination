@@ -14,6 +14,7 @@ namespace OrderManagement.Application.Interfaces
         Task<Order> AddAsync(Order order, CancellationToken cancellationToken);
         Task UpdateAsync(Order order, CancellationToken cancellationToken);
         Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken);
+        Task<int> GetTotalCountAsync(CancellationToken cancellationToken);
         Task<List<Order>> GetOrdersByStatusAsync(OrderStatus status, CancellationToken cancellationToken);
     }
 }

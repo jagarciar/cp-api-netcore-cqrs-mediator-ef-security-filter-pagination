@@ -52,5 +52,10 @@ namespace OrderManagement.Infraestructure.Persistence
             var orders = _orders.Where(o => o.Status == status).ToList();
             return await Task.FromResult(orders);
         }
+
+        public async Task<int> GetTotalCountAsync(CancellationToken cancellationToken)
+        {
+            return await Task.FromResult(_orders.Count);
+        }
     }
 }
